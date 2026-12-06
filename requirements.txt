@@ -1,3 +1,13 @@
-Pillow
-opencv-python-headless
 numpy
+opencv-python-headless
+Pillow
+requests
+beautifulsoup4
+PyYAML
+tqdm
+PyMuPDF
+huggingface_hub
+arabic-reshaper
+python-bidi
+rapidocr-onnxruntime
+torch
