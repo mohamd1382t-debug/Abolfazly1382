@@ -1,6 +1,6 @@
 name: Manga Python Setup
 
-on:
+"on":
   workflow_dispatch:
   push:
     branches:
@@ -9,15 +9,14 @@ on:
 jobs:
   setup:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
-          python-version: '3.12'
+          python-version: "3.12"
 
       - name: Check Python
         run: python --version
