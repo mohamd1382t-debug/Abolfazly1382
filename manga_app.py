@@ -50,7 +50,7 @@ FONT_BUNDLES = [
     ("normal",       "Far_KoodkBd.ttf", "کودک — متن عادی حباب", [
         "https://github.com/mohamd1382t-debug/hmh/raw/refs/heads/main/Far_KoodkBd.ttf",
     ]),
-    ("free_text",    "Mj-Tehran.ttf", "متن بیرون حباب", [
+    ("free_text",    "Estedad-Mad.ttf", "متن بیرون حباب", [
         "https://github.com/mohamd1382t-debug/hmh/blob/main/Estedad-Mad.ttf",
     ]),
     ("shout",        "AFSANEH.ttf", "داد خشم", [
