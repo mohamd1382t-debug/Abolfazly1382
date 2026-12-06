@@ -51,7 +51,7 @@ FONT_BUNDLES = [
         "https://github.com/mohamd1382t-debug/hmh/raw/refs/heads/main/Far_KoodkBd.ttf",
     ]),
     ("free_text",    "Mj-Tehran.ttf", "متن بیرون حباب", [
-        "https://github.com/mohamd1382t-debug/hmh/raw/refs/heads/main/Mj-Tehran.ttf",
+        "https://github.com/mohamd1382t-debug/hmh/blob/main/Estedad-Mad.ttf",
     ]),
     ("shout",        "AFSANEH.ttf", "داد خشم", [
         "https://github.com/mohamd1382t-debug/hmh/raw/refs/heads/main/AFSANEH.ttf",
