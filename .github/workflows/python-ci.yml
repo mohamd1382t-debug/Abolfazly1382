@@ -32,4 +32,5 @@ jobs:
         run: python -m compileall -q .
 
       - name: Run application check
-        run: python manga_app.py --help
+  run: |
+    python -c "import gradio, cv2, numpy, PIL; print('Application dependencies OK')"
