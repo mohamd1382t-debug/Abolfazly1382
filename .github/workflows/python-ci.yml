@@ -31,6 +31,20 @@ jobs:
       - name: Check Python syntax
         run: python -m compileall -q .
 
-      - name: Run application check
+      - name: Run Manga Translator
         run: |
-          python -c "import gradio, cv2, numpy, PIL; print('Application dependencies OK')"
+          python -u manga_app.py --web > app.log 2>&1 &
+          APP_PID=$!
+
+          for i in {1..60}; do
+            if curl -fsS http://127.0.0.1:7860/ > /dev/null; then
+              echo "Manga Translator started successfully!"
+              kill $APP_PID || true
+              exit 0
+            fi
+            sleep 2
+          done
+
+          cat app.log
+          kill $APP_PID || true
+          exit 1
