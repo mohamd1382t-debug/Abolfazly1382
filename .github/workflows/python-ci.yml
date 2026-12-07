@@ -3,8 +3,13 @@ name: Manga Translator - Public Web
 on:
   workflow_dispatch:
 
+concurrency:
+  group: manga-translator
+  cancel-in-progress: false
+
 permissions:
   contents: read
+  actions: read
 
 jobs:
   manga-translator:
@@ -14,6 +19,16 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Restore previous translation progress
+        uses: dawidd6/action-download-artifact@v6
+        with:
+          workflow: python-ci.yml
+          name: manga-translator-progress
+          path: workspace
+          github_token: ${{ github.token }}
+          if_no_artifact_found: warn
+          workflow_conclusion: ""
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
@@ -38,3 +53,12 @@ jobs:
           MANGA_APP_PORT: "7860"
         run: |
           python -u manga_app.py --web
+
+      - name: Save translation progress
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: manga-translator-progress
+          path: workspace/
+          if-no-files-found: warn
+          retention-days: 7
